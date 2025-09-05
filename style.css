@@ -1,0 +1,100 @@
+:root{
+  --bg:#0b1220; --panel:#0f1b31; --panel2:#12233f; --ink:#eaf1ff; --muted:#a9b9dd;
+  --pillTop:#203a63; --pillBot:#0e1b31; --accentTop:#33ffc9; --accentBot:#16c89a;
+  --chipTop:#1a2e50; --chipBot:#0c1a30; --chipBorder:#2a4370;
+  --ring:#29e69d; --gloss:rgba(255,255,255,.12);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;color:var(--ink);
+  background:radial-gradient(1200px 1200px at 30% -10%,#16233b 0%,#0b1220 60%);
+  font:500 16px/1.45 Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;
+  overflow-x:hidden; position:relative; z-index:1;
+}
+.card3d{
+  background: linear-gradient(180deg, var(--panel2), var(--panel));
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:16px;
+  box-shadow:0 18px 32px rgba(0,0,0,.35), inset 0 1px 0 var(--gloss);
+}
+.pill3d{
+  background:linear-gradient(180deg,var(--pillTop),var(--pillBot));
+  color:var(--ink); border:1px solid rgba(255,255,255,.08);
+  border-radius:999px; padding:11px 16px; cursor:pointer;
+  box-shadow:0 6px 14px rgba(0,0,0,.35), inset 0 1px 0 var(--gloss);
+}
+.pill3d:active{transform:translateY(1px)}
+.pill3d.accent3d{
+  background:linear-gradient(180deg,var(--accentTop),var(--accentBot));
+  color:#04251a; text-shadow:0 1px 0 rgba(255,255,255,.4);
+}
+.pill3d.wide{width:100%}
+
+.topbar{display:flex;align-items:center;gap:10px;padding:14px 16px;position:relative;z-index:2}
+.brand{margin:0 8px;font-size:34px;letter-spacing:.2px;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+.spacer{flex:1}
+
+.caption{margin:8px 0 0 0;font-size:28px;text-align:center}
+.muted{color:var(--muted);text-align:center;margin:6px 0 18px}
+
+.screen{max-width:1100px;margin:0 auto;padding:0 16px 40px;position:relative;z-index:2}
+.levelGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:760px;margin:20px auto}
+.levelCard{padding:28px 22px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.bigEmoji{font-size:56px}
+.levelCard strong{font-size:22px}
+
+.ideaRow{display:grid;grid-template-columns:1fr auto;gap:14px;margin:10px auto 18px;max-width:1000px}
+.idea{padding:14px 16px}
+.ideaLabel{font-weight:800;color:#cfe0ff;margin-bottom:8px}
+.ideaText{
+  font-weight:900; line-height:1.15; letter-spacing:.2px;
+  font-size: clamp(22px, 3.2vw, 42px);
+  overflow-wrap:anywhere;
+}
+
+.ideaBtns{display:flex;gap:12px;align-items:stretch}
+
+.rows{display:flex;flex-direction:column;gap:14px;max-width:1000px;margin:0 auto}
+.row{padding:12px;display:grid;grid-template-columns:160px 1fr 96px;gap:10px;align-items:start}
+.rowLabel{font-weight:800;color:var(--ink)}
+.strip{display:flex;flex-wrap:wrap;gap:10px;min-height:54px}
+.controls{display:flex;gap:10px}
+.btnMini{composes: pill3d; background:linear-gradient(180deg,#20375e,#0f1b31); padding:10px 13px}
+
+.chip{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:8px 10px; min-width:78px; cursor:pointer; user-select:none;
+  background:linear-gradient(180deg,var(--chipTop),var(--chipBot));
+  border:1px solid var(--chipBorder); border-radius:12px;
+  box-shadow:0 10px 18px rgba(0,0,0,.35), inset 0 1px 0 var(--gloss);
+  color:var(--ink);
+}
+.chip .emo{font-size:22px;line-height:1}
+.chip .txt{font-size:14px;color:var(--ink)}
+.chip.helper{min-width:auto;padding:8px 12px}
+.chip.used{box-shadow:0 0 0 3px var(--ring) inset}
+.chip.used::after{content:" ✅";}
+
+.bw body{background:#fff}
+.bw .brand,.bw .caption,.bw .ideaText,.bw .ideaLabel,.bw .rowLabel,.bw .txt,.bw .muted{color:#000;text-shadow:none}
+.bw #emojiRain,.bw .controls,.bw #genBtn,.bw #startBtn,.bw #menuBtn,.bw #guideBtn{display:none}
+.bw .row,.bw .idea,.bw .card3d{background:#fff;border:1px solid #000;box-shadow:none}
+.bw .chip{background:#fff;border:1px solid #000;box-shadow:none}
+.bw .chip.used{box-shadow:0 0 0 3px #000 inset}
+
+#emojiRain{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.drop{position:absolute;top:-10vh;opacity:.22;animation:fall linear var(--dur) infinite;left:var(--x)}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+
+/* modal */
+.modal{position:fixed;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.5);backdrop-filter:blur(2px);z-index:40}
+.modal.hidden{display:none}
+.modalPane{max-width:680px;width:min(92vw,680px);padding:24px 22px}
+.modalPane h3{margin:0 0 12px}
+.guideList{margin:0 0 18px 20px}
+
+/* small */
+@media (max-width:860px){
+  .row{grid-template-columns:130px 1fr 96px}
+}

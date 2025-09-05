@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Spooky story jumble</title>
+  <link rel="stylesheet" href="./style.css">
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<header class="topbar card3d">
+  <button id="backBtn" class="pill3d" hidden>&larr; Back</button>
+  <h1 class="brand">🎃 Spooky Story Jumble</h1>
+  <div class="spacer"></div>
+  <button id="guideBtn" class="pill3d">Teacher Guide</button>
+  <button id="bwBtn" class="pill3d">Black &amp; White</button>
+  <a id="menuBtn" class="pill3d" href="#"></a>
+</header>
+
+<div id="emojiRain" aria-hidden="true"></div>
+
+<section id="levelScreen" class="screen">
+  <h2 class="caption">Choose your mode</h2>
+  <p class="muted">Make a Halloween story. Elementary = A1–A2, Teens = B1–B2.</p>
+  <div class="levelGrid">
+    <button class="levelCard card3d" data-level="kids">
+      <span class="bigEmoji">🧛‍♂️</span>
+      <strong>Elementary</strong>
+      <em>(A1–A2)</em>
+    </button>
+    <button class="levelCard card3d" data-level="teens">
+      <span class="bigEmoji">🧙‍♀️</span>
+      <strong>Teens</strong>
+      <em>(B1–B2)</em>
+    </button>
+  </div>
+</section>
+
+<section id="gameScreen" class="screen" hidden>
+  <div class="ideaRow">
+    <div class="idea card3d">
+      <div class="ideaLabel">Story idea</div>
+      <div id="ideaText" class="ideaText">Tap “Generate” to get an idea 💡</div>
+    </div>
+    <div class="ideaBtns">
+      <button id="genBtn" class="pill3d">Generate</button>
+      <button id="startBtn" class="pill3d accent3d">Start</button>
+    </div>
+  </div>
+
+  <div id="rows" class="rows"></div>
+</section>
+
+<div id="guideModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+  <div class="modalPane card3d">
+    <h3 id="guideTitle">Teacher Guide</h3>
+    <ol class="guideList">
+      <li>Tap <strong>Generate</strong> to get a story idea (or generate a new one).</li>
+      <li>Use <strong>+</strong> to add words in each category. Tap a word to swap it endlessly.</li>
+      <li>Tap <strong>Start</strong> to freeze the set. Students tap used words — they turn green ✅.</li>
+      <li>Tap <strong>Start</strong> again to edit — green checks are cleared.</li>
+      <li><strong>Black &amp; White</strong> — clean printable view (no buttons, no emoji rain).</li>
+    </ol>
+    <button id="guideOk" class="pill3d accent3d wide">OK</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<!-- partial -->
+  <script  src="./script.js"></script>
+
+</body>
+</html>
